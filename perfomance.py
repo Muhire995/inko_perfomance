@@ -265,7 +265,6 @@ def style_fig(fig, height=380, legend=True):
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         margin=dict(l=10, r=10, t=48, b=10),
-        title_font=dict(family=FONT_DISPLAY, size=16, color=INK),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0) if legend else None,
         showlegend=legend,
     )
@@ -273,13 +272,12 @@ def style_fig(fig, height=380, legend=True):
     fig.update_yaxes(showgrid=True, gridcolor=LINE, zeroline=False)
     return fig
 
-
 def kpi_card(label, value, target=None, flag=None):
     flag_html = ""
     if flag == "ok":
         flag_html = "<div class='kpi-target kpi-flag-ok'>On target</div>"
     elif flag == "risk":
-        flag_html = "<div class='kpi-target kpi-flag-risk'>Off target</div>"
+       flag_html = "<div class='kpi-target kpi-flag-risk'>Off target</div>"
     target_html = f"<div class='kpi-target'>Target: {target}</div>" if target else ""
     card_html = (
         f'<div class="kpi-card"><div><div class="kpi-label">{label}</div>'
